@@ -53,6 +53,8 @@
     "multer": "^2.5.0"
   },
   "overrides": {
-    "@graphql-tools/utils": "^12.1.0"
+    "@apollo/server": {
+      "@graphql-tools/utils": "12.1.0"
+    }
   }
 }
