@@ -54,7 +54,7 @@ export const Search = (props: SearchProps) => {
   }
 
   const handleSearchResultClick = (id: string, parent: string) => {
-    if (!!id) navigate(`/${parent}/${id}`)
+    if (id) navigate(`/${parent}/${id}`)
 
     setShowSearchListStatus(false)
     setInputValue('')

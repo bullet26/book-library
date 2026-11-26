@@ -4,7 +4,7 @@ import { ALL_TAGS, READ_STATISTIC } from '__graphql'
 import type { BookFilterInput } from '__graphql/__generated__/graphql'
 import { BookSortBy } from '__graphql/__generated__/enums'
 import { Grid } from 'antd'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useState } from 'react'
 
 export const bookSortByLabels: { [key in BookSortBy]: string } = {
   [BookSortBy.AuthorAsc]: 'Author (A-Z)',
@@ -37,16 +37,14 @@ export const useFilters = () => {
     sortBy: sortBy,
   })
 
-  useEffect(() => {
-    if (!isDesktop) {
-      setDraftMobileFilters({
-        tagId: selectedTag,
-        rating: selectedRating,
-        year: selectedYear,
-        sortBy: sortBy,
-      })
-    }
-  }, [selectedTag, selectedRating, selectedYear, sortBy, isDesktop])
+  if (!isDesktop) {
+    setDraftMobileFilters({
+      tagId: selectedTag,
+      rating: selectedRating,
+      year: selectedYear,
+      sortBy: sortBy,
+    })
+  }
 
   const { data: tags, error: tagError } = useQuery(ALL_TAGS, {})
 

@@ -80,7 +80,7 @@ export const DropZone = (props: DropZoneProps) => {
       if (dropzoneRef.current) {
         dropzoneRef.current.style.border = '3px solid green'
       }
-    } catch (e) {
+    } catch {
       setError(true)
     }
   }

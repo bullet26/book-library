@@ -8,7 +8,11 @@ import {
 } from 'react'
 
 export const ReactContext = createContext({ isEditMode: false })
-export const ReactActionsContext = createContext({ setEditModeStatus: (_status: boolean) => {} })
+export const ReactActionsContext = createContext({
+  setEditModeStatus: (_status: boolean) => {
+    console.log(_status)
+  },
+})
 
 export const ContextProvider: FC<PropsWithChildren> = ({ children }) => {
   const appMode = import.meta.env.VITE_APP_MODE

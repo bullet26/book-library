@@ -35,11 +35,12 @@ type DataLoaderItemMany<T> = DataLoader<string, T[]>
 
 type DataLoaderItemOne<T> = DataLoader<string, T | undefined>
 
-export const createContext = async (): Promise<DataLoadersType> => ({
-  dataloaders: {
-    author: AuthorDL,
-    book: BookDL,
-    readDate: ReadDateDL,
-    series: SeriesDL,
-  },
-})
+export const createContext = async (): Promise<DataLoadersType> =>
+  await Promise.resolve({
+    dataloaders: {
+      author: AuthorDL,
+      book: BookDL,
+      readDate: ReadDateDL,
+      series: SeriesDL,
+    },
+  })

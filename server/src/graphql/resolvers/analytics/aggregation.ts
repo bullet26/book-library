@@ -135,8 +135,8 @@ export const yearsAggregate = (year: number): PipelineStage[] => [
   {
     $match: {
       readEnd: {
-        $gte: new Date(`${year}-01-01`),
-        $lt: new Date(`${year + 1}-01-01`),
+        $gte: new Date(`${String(year)}-01-01`),
+        $lt: new Date(`${String(year + 1)}-01-01`),
       },
     },
   },

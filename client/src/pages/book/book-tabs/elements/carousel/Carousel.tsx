@@ -9,7 +9,7 @@ import { settings, GetSlidesToShow } from './utils'
 import type { SerieBooks } from 'types'
 import s from './Carousel.module.scss'
 
-// @ts-ignore
+// @ts-expect-error because of the way react-slick is exported, we need to check if the default export exists
 const SliderComponent = SlickSlider.default || SlickSlider
 
 export const Carousel = (props: SerieBooks) => {
