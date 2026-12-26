@@ -5,6 +5,9 @@ import { Book, type MutationResolvers } from '../../generated/types.js'
 
 export const TagsMutation: MutationResolvers = {
   linkBookWithTag: async (_, { input }, context) => {
+    const bookDoc = await BooksModel.findById(input.bookID)
+    if (!bookDoc) throw new HttpError('Book not found', 404)
+
     await BookTagRelationsModel.deleteMany({ bookID: input.bookID })
 
     await Promise.all(
@@ -14,9 +17,6 @@ export const TagsMutation: MutationResolvers = {
     )
 
     context.dataloaders.book.tags.clear(input.bookID) // clear DataLoader cache for tags of this book
-
-    const bookDoc = await BooksModel.findById(input.bookID)
-    if (!bookDoc) throw new HttpError('Book not found', 404)
 
     return toObjectMappingSingle<Book>(bookDoc)
   },
