@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useParams } from 'react-router-dom'
-import { useQuery } from '@apollo/client/react'
+import { skipToken, useQuery } from '@apollo/client/react'
 import { Button, Flex } from 'antd'
 import { EditFilled } from '@ant-design/icons'
 import { ONE_BOOK_PLOT } from '__graphql'
@@ -17,10 +17,10 @@ export const BookPlotTab = () => {
 
   const [isViewMode, setViewModeStatus] = useState(true)
 
-  const { loading, error, data } = useQuery(ONE_BOOK_PLOT, {
-    variables: { bookID: id },
-    skip: !id,
-  })
+  const { loading, error, data } = useQuery(
+    ONE_BOOK_PLOT,
+    id ? { variables: { bookID: id } } : skipToken,
+  )
 
   const handleEditClick = () => {
     setViewModeStatus((prev) => !prev)

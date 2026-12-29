@@ -1,15 +1,17 @@
+/** Sort options for books */
 export enum BookSortBy {
-  AuthorAsc = 'AUTHOR_ASC',
-  AuthorDesc = 'AUTHOR_DESC',
-  DateAsc = 'DATE_ASC',
-  DateDesc = 'DATE_DESC',
-  RatingAsc = 'RATING_ASC',
-  RatingDesc = 'RATING_DESC',
-  TitleAsc = 'TITLE_ASC',
-  TitleDesc = 'TITLE_DESC'
+  AuthorAsc = 'AuthorAsc',
+  AuthorDesc = 'AuthorDesc',
+  DateAsc = 'DateAsc',
+  DateDesc = 'DateDesc',
+  RatingAsc = 'RatingAsc',
+  RatingDesc = 'RatingDesc',
+  TitleAsc = 'TitleAsc',
+  TitleDesc = 'TitleDesc'
 }
 
+/** Media type for additional items */
 export enum MediaType {
-  Image = 'IMAGE',
-  Video = 'VIDEO'
+  Image = 'Image',
+  Video = 'Video'
 }

@@ -1,5 +1,5 @@
 import { useSearchParams } from 'react-router-dom'
-import { useQuery } from '@apollo/client/react'
+import { skipToken, useQuery } from '@apollo/client/react'
 import { useNavigate } from 'react-router-dom'
 import { ALL_AUTHORS, ALL_AUTHORS_BY_BOOKS_COUNT } from '__graphql'
 
@@ -25,19 +25,19 @@ export const useAuthors = () => {
     loading: loadingSurname,
     error: errorSurname,
     data: dataSurname,
-  } = useQuery(ALL_AUTHORS, {
-    skip: sortBy !== SortOptions.surname,
-    variables: { page, limit },
-  })
+  } = useQuery(
+    ALL_AUTHORS,
+    sortBy === SortOptions.surname ? { variables: { page, limit } } : skipToken,
+  )
 
   const {
     loading: loadingCount,
     error: errorCount,
     data: dataCount,
-  } = useQuery(ALL_AUTHORS_BY_BOOKS_COUNT, {
-    skip: sortBy !== SortOptions.bookCount,
-    variables: { page, limit },
-  })
+  } = useQuery(
+    ALL_AUTHORS_BY_BOOKS_COUNT,
+    sortBy === SortOptions.bookCount ? { variables: { page, limit } } : skipToken,
+  )
 
   const handleSortChange = (newSortBy: string) => {
     setSearchParams((prev) => {

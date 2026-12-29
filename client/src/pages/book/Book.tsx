@@ -1,5 +1,5 @@
 import { useParams } from 'react-router-dom'
-import { useQuery } from '@apollo/client/react'
+import { skipToken, useQuery } from '@apollo/client/react'
 import { Flex, Image } from 'antd'
 import { TegakiRenderer } from 'tegaki'
 import caveat from 'tegaki/fonts/caveat'
@@ -14,7 +14,7 @@ import s from './Book.module.scss'
 export const Book = () => {
   const { id } = useParams()
 
-  const { loading, error, data } = useQuery(ONE_BOOK_BY_ID, { skip: !id, variables: { id } })
+  const { loading, error, data } = useQuery(ONE_BOOK_BY_ID, id ? { variables: { id } } : skipToken)
 
   if (loading) return <Loader />
   if (error) return <Error message={error.message} />

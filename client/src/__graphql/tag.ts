@@ -1,31 +1,33 @@
 import { graphql } from './__generated__'
 
+export const TAG_FIELDS = graphql(`
+  fragment TagFields on Tags {
+    id
+    tag
+  }
+`)
+
 export const ALL_TAGS = graphql(`
   query GetAllTags {
     tags: getAllTags {
-      id
-      tag
+      ...TagFields
     }
   }
 `)
 
 export const CREATE_LINK_TAG_WITH_BOOK = graphql(`
-  mutation CreteLinkedTag($input: BookTagRelationsInput!) {
+  mutation CreateLinkedTag($input: BookTagRelationsInput!) {
     book: linkBookWithTag(input: $input) {
       id
       author {
-        surname
-        name
-        id
+        ...BookAuthorFields
       }
       title
       rating
       series {
         title
         booksInSeries {
-          id
-          title
-          bookCoverThumbnail
+          ...BookPreviewFields
         }
       }
       description
@@ -33,8 +35,7 @@ export const CREATE_LINK_TAG_WITH_BOOK = graphql(`
         readEnd
       }
       tags {
-        id
-        tag
+        ...TagFields
       }
       bookCover
     }

@@ -1,6 +1,6 @@
 import { Flex, Image } from 'antd'
 import { useParams } from 'react-router-dom'
-import { useQuery } from '@apollo/client/react'
+import { skipToken, useQuery } from '@apollo/client/react'
 import { Masonry } from 'antd'
 import ReactPlayer from 'react-player'
 import { ALL_MEDIA_FOR_BOOK } from '__graphql'
@@ -9,10 +9,10 @@ import { Error } from 'UI'
 export const BookMediaTab = () => {
   const { id } = useParams()
 
-  const { loading, error, data } = useQuery(ALL_MEDIA_FOR_BOOK, {
-    skip: !id,
-    variables: { id },
-  })
+  const { loading, error, data } = useQuery(
+    ALL_MEDIA_FOR_BOOK,
+    id ? { variables: { id } } : skipToken,
+  )
 
   const media = data?.book?.media
 

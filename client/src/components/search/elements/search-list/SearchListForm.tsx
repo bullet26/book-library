@@ -1,16 +1,10 @@
-import type {
-  SearchInAuthorsQuery,
-  SearchInBooksQuery,
-  SearchInSeriesQuery,
-} from '__graphql/__generated__/graphql'
 import { SearchCard } from './SearchCard'
-import { checkTypesFormTitle } from './utils'
+import { checkTypesFormTitle, type SearchCardItem } from './utils'
 import s from './SearchCard.module.scss'
 import type { CSSProperties } from 'react'
 
 interface SearchListProps {
-  data:
-    SearchInAuthorsQuery['authors'] | SearchInSeriesQuery['series'] | SearchInBooksQuery['books']
+  data: SearchCardItem[]
   style?: CSSProperties
   onClick: (id: string, value: string) => void
 }

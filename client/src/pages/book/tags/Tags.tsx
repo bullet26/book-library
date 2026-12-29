@@ -6,12 +6,12 @@ import { ALL_TAGS, CREATE_LINK_TAG_WITH_BOOK } from '__graphql'
 import { useNavigate } from 'react-router-dom'
 import { useReactContext } from 'providers'
 import { Error } from 'UI'
-import { type GetOneBookByIdQuery } from '__graphql/__generated__/graphql'
+import { type TagFieldsFragment } from '__graphql/__generated__/graphql'
 import s from './Tags.module.scss'
 
 type TagRender = SelectProps['tagRender']
+type ITag = TagFieldsFragment
 
-type ITag = NonNullable<GetOneBookByIdQuery['book']>['tags'][number]
 interface SelectTagProps {
   tags: ITag[]
   bookID?: string

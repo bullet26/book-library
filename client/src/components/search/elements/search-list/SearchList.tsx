@@ -1,11 +1,10 @@
 import { type CSSProperties } from 'react'
-import { type SearchInBooksAndAuthorsQuery } from '__graphql/__generated__/graphql'
 import { SearchCard } from './SearchCard'
-import { checkTypesTitle, checkTypesRoute } from './utils'
+import { checkTypesTitle, checkTypesRoute, type SearchResultItem } from './utils'
 import s from './SearchCard.module.scss'
 
 interface SearchListProps {
-  data: SearchInBooksAndAuthorsQuery['search']
+  data: SearchResultItem[]
   onClick: (id: string, parent: string) => void
   handleClickOutside: () => void
   style?: CSSProperties

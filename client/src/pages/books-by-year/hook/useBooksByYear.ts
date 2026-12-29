@@ -2,8 +2,10 @@ import { useMemo } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { BookSortBy } from '__graphql/__generated__/enums'
 import { ALL_BOOKS } from '__graphql'
-import { useQuery } from '@apollo/client/react'
-import type { AllBooks } from 'types'
+import { skipToken, useQuery } from '@apollo/client/react'
+import type { GetBooksQuery } from '__graphql/__generated__/graphql'
+
+export type AllBooks = NonNullable<GetBooksQuery['getBooks']>['books']
 
 export interface MonthGroup {
   month: string
@@ -15,15 +17,19 @@ export const useBooksByYear = () => {
 
   const { year } = useParams()
 
-  const { loading, error, data } = useQuery(ALL_BOOKS, {
-    skip: !year,
-    variables: {
-      page: 1,
-      limit: 100,
-      filter: { year: Number(year) },
-      sort: BookSortBy.DateAsc,
-    },
-  })
+  const { loading, error, data } = useQuery(
+    ALL_BOOKS,
+    year
+      ? {
+          variables: {
+            page: 1,
+            limit: 100,
+            filter: { year: Number(year) },
+            sort: BookSortBy.DateAsc,
+          },
+        }
+      : skipToken,
+  )
 
   const books = useMemo<MonthGroup[]>(() => {
     const booksData = data?.getBooks?.books

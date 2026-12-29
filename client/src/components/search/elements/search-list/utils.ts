@@ -1,13 +1,22 @@
 import type {
-  SearchInAuthorsQuery,
-  SearchInBooksAndAuthorsQuery,
-  SearchInBooksQuery,
-  SearchInSeriesQuery,
+  SearchAuthorFieldsFragment,
+  SearchBookFieldsFragment,
+  SearchSeriesFieldsFragment,
 } from '__graphql/__generated__/graphql'
 
-type SearchResultItem = NonNullable<SearchInBooksAndAuthorsQuery['search']>[number]
-type AuthorSearchResult = Extract<SearchResultItem, { __typename: 'Author' }>
-type BookSearchResult = Extract<SearchResultItem, { __typename: 'Book' }>
+export type SearchResultItem =
+  | ({ __typename: 'Author' } & SearchAuthorFieldsFragment)
+  | ({ __typename: 'Book' } & SearchBookFieldsFragment)
+
+export type AuthorSearchResult = Extract<SearchResultItem, { __typename: 'Author' }>
+export type BookSearchResult = Extract<SearchResultItem, { __typename: 'Book' }>
+
+export type BookWithAuthor = SearchBookFieldsFragment & {
+  author?: SearchAuthorFieldsFragment | null
+}
+
+export type SearchCardItem =
+  SearchAuthorFieldsFragment | SearchSeriesFieldsFragment | BookWithAuthor
 
 const isAuthorResult = (item: SearchResultItem): item is AuthorSearchResult => {
   return item.__typename === 'Author'
@@ -27,17 +36,12 @@ export const checkTypesTitle = (item: SearchResultItem) => {
   return ''
 }
 
-export const checkTypesFormTitle = (
-  item:
-    | SearchInAuthorsQuery['authors'][number]
-    | SearchInSeriesQuery['series'][number]
-    | SearchInBooksQuery['books'][number],
-) => {
+export const checkTypesFormTitle = (item: SearchCardItem) => {
   if ('name' in item) {
     return `${item.name} ${item.surname || ''}`.trim()
   }
 
-  if ('title' in item && 'author' in item) {
+  if ('title' in item && 'author' in item && item.author) {
     return `${item.title} — ${item.author.name} ${item.author.surname || ''}`.trim()
   }
 

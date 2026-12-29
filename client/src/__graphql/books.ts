@@ -1,23 +1,35 @@
 import { graphql } from './__generated__'
 
+export const BOOK_PREVIEW_FIELDS = graphql(`
+  fragment BookPreviewFields on Book {
+    id
+    title
+    rating
+    bookCoverThumbnail
+  }
+`)
+
+export const BOOK_AUTHOR_FIELDS = graphql(`
+  fragment BookAuthorFields on Author {
+    id
+    name
+    surname
+  }
+`)
+
 export const ONE_BOOK_BY_ID = graphql(`
-  query GetOneBookById($id: ID) {
+  query GetOneBookById($id: ID!) {
     book: getOneBook(id: $id) {
       id
       author {
-        surname
-        name
-        id
+        ...BookAuthorFields
       }
       title
       rating
       series {
         title
         booksInSeries {
-          id
-          title
-          rating
-          bookCoverThumbnail
+          ...BookPreviewFields
         }
       }
       description
@@ -25,8 +37,7 @@ export const ONE_BOOK_BY_ID = graphql(`
         readEnd
       }
       tags {
-        id
-        tag
+        ...TagFields
       }
       bookCover
       isAdditionalMediaExist
@@ -36,27 +47,25 @@ export const ONE_BOOK_BY_ID = graphql(`
 `)
 
 export const ONE_BOOK_PLOT = graphql(`
-  query GetOneBookPlot($bookID: ID) {
+  query GetOneBookPlot($bookID: ID!) {
     book: getOneBookPlot(bookID: $bookID) {
       id
       plot
     }
   }
 `)
+
 export const ALL_BOOKS = graphql(`
   query GetBooks($page: Int, $limit: Int, $filter: BookFilterInput, $sort: BookSortBy) {
     getBooks(page: $page, limit: $limit, filter: $filter, sort: $sort) {
       books {
-        id
-        title
-        rating
-        bookCoverThumbnail
+        ...BookPreviewFields
         readDate {
           readEnd
         }
         author {
-          surname
           name
+          surname
         }
       }
       totalCount
@@ -65,7 +74,7 @@ export const ALL_BOOKS = graphql(`
 `)
 
 export const CREATE_BOOK = graphql(`
-  mutation CreteBook($input: BookInput!) {
+  mutation CreateBook($input: BookInput!) {
     bookInfo: addBook(input: $input) {
       title
       author {
@@ -97,7 +106,7 @@ export const UPDATE_BOOK_PLOT = graphql(`
 `)
 
 export const ALL_MEDIA_FOR_BOOK = graphql(`
-  query GetMediaForBook($id: ID) {
+  query GetMediaForBook($id: ID!) {
     book: getOneBook(id: $id) {
       id
       title

@@ -7,14 +7,7 @@ import s from './BooksByYear.module.scss'
 import { Flex } from 'antd'
 
 export const BooksByYear = () => {
-  const {
-    books,
-    year,
-    loading,
-    error,
-
-    handleClickCard,
-  } = useBooksByYear()
+  const { books, year, loading, error, handleClickCard } = useBooksByYear()
 
   if (loading) return <Loader />
   if (error) return <Error message={error} />

@@ -1,1 +1,1 @@
-export type { AllBooks, SerieBooks } from './book'
+export type { SerieBooks } from './book'

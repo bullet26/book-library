@@ -3,24 +3,27 @@ schema {
   mutation: Mutation
 }
 
-type AdditionalMedia {
-  bookID: ID!
-  id: ID!
-  type: MediaType!
-  url: String!
-}
-
+"""Input data for adding media"""
 input AdditionalMediaInput {
   bookID: ID!
   type: MediaType!
   url: String!
 }
 
-type AllMediaForItem {
-  image: [AdditionalMedia!]!
-  video: [AdditionalMedia!]!
+"""Additional image or video for books"""
+type AdditionalMediaType {
+  bookID: ID!
+  id: ID!
+  type: MediaType!
+  url: String!
 }
 
+type AllMediaForItem {
+  image: [AdditionalMediaType!]!
+  video: [AdditionalMediaType!]!
+}
+
+"""Author data"""
 type Author {
   books: [Book!]!
   booksWithoutSeries: [Book!]!
@@ -33,6 +36,7 @@ type Author {
   transcriptionName: String
 }
 
+"""Input data for add author"""
 input AuthorInput {
   name: String!
   portrait: String
@@ -41,6 +45,7 @@ input AuthorInput {
   transcriptionName: String
 }
 
+"""Author data with books count"""
 type AuthorMostRead {
   count: Int!
   id: ID!
@@ -54,17 +59,20 @@ type AuthorMostReadResponse {
   totalCount: Int!
 }
 
+"""Author data + total count"""
 type AuthorResponse {
   authors: [Author!]!
   totalCount: Int!
 }
 
+"""Author data + count"""
 type AuthorsStatisticResponse {
   count: Int!
   name: String!
   surname: String!
 }
 
+"""Book data type"""
 type Book {
   additionalMedia: AllMediaForItem
   author: Author!
@@ -91,6 +99,7 @@ input BookFilterInput {
   year: Int
 }
 
+"""Input data for adding book"""
 input BookInput {
   authorID: ID!
   bookCover: String
@@ -111,33 +120,31 @@ input BookPlotInput {
   plot: String!
 }
 
+"""Sort options for books"""
 enum BookSortBy {
-  AUTHOR_ASC
-  AUTHOR_DESC
-  DATE_ASC
-  DATE_DESC
-  RATING_ASC
-  RATING_DESC
-  TITLE_ASC
-  TITLE_DESC
+  AuthorAsc
+  AuthorDesc
+  DateAsc
+  DateDesc
+  RatingAsc
+  RatingDesc
+  TitleAsc
+  TitleDesc
 }
 
-type BookTagRelations {
-  bookID: ID!
-  id: ID!
-  tagID: ID!
-}
-
+"""Input data for link Book with Tag"""
 input BookTagRelationsInput {
   bookID: ID!
   tagID: [ID!]!
 }
 
+"""Book data + total count type"""
 type BooksResponse {
   books: [Book!]!
   totalCount: Int!
 }
 
+"""Book data + count"""
 type BooksStatisticResponse {
   author: String!
   bookTitle: String!
@@ -147,50 +154,70 @@ type BooksStatisticResponse {
 """Date custom scalar type"""
 scalar Date
 
+"""Description plot data"""
 type DescriptionPlot {
   bookID: ID!
   id: ID!
   plot: String!
 }
 
+"""Media type for additional items"""
 enum MediaType {
-  IMAGE
-  VIDEO
+  Image
+  Video
 }
 
 type Mutation {
-  addAdditionalMedia(input: [AdditionalMediaInput]!): Book!
+  """Add image or video for book"""
+  addAdditionalMedia(input: [AdditionalMediaInput!]!): Book!
+  """Add book"""
   addBook(input: BookInput!): Book!
+  """Add book plot"""
   addBookPlot(input: BookPlotInput!): DescriptionPlot!
+  """Add new date for reread book"""
   addReadDate(input: ReadDateInput!): ReadDate!
+  """Add author"""
   createAuthor(input: AuthorInput!): Author!
+  """Add serie"""
   createSerie(input: SerieInput!): Series!
+  """link Book with Tag"""
   linkBookWithTag(input: BookTagRelationsInput!): Book!
+  """Update book plot"""
   updateBookPlot(input: UpdateBookPlotInput!): DescriptionPlot!
 }
 
 type Query {
-  getAllAuthors(limit: Int = 50, page: Int = 1): AuthorResponse!
-  getAllAuthorsByBooksCount(limit: Int = 50, page: Int = 1): AuthorMostReadResponse!
+  """Get a list of authors"""
+  getAllAuthors(limit: Int! = 50, page: Int! = 1): AuthorResponse!
+  """Get a list of authors sorted by books count"""
+  getAllAuthorsByBooksCount(limit: Int! = 50, page: Int! = 1): AuthorMostReadResponse!
+  """Get all tags"""
   getAllTags: [Tags!]!
-  getBooks(filter: BookFilterInput, limit: Int = 50, page: Int = 1, sort: BookSortBy = DATE_DESC): BooksResponse!
+  """Get a list of books"""
+  getBooks(filter: BookFilterInput, limit: Int! = 50, page: Int! = 1, sort: BookSortBy! = DateDesc): BooksResponse!
+  """Get a list of authors, which were read more times than others"""
   getMostReadAuthors: [AuthorsStatisticResponse!]!
+  """Get a list of books, which were read more times than others"""
   getMostReadBooks: [BooksStatisticResponse!]!
-  getOneAuthor(id: ID): Author
-  getOneBook(id: ID): Book
+  """Get one author by id"""
+  getOneAuthor(id: ID!): Author
+  """Get one book by id"""
+  getOneBook(id: ID!): Book
+  """Get one book plot by id"""
   getOneBookPlot(bookID: ID): DescriptionPlot
+  """Get read statistic per months, years"""
   getReadStatistic(label: String!, year: Int): [Statistic!]!
+  """Search across books and authors"""
   search(searchString: String!): [SearchResult!]!
+  """Search in authors"""
   searchInAuthors(searchString: String!): [Author!]!
+  """Search in books"""
   searchInBooks(searchString: String!): [Book!]!
+  """Search in series"""
   searchInSeries(searchString: String!): [Series!]!
 }
 
-type ReadBooksResponse {
-  readDate: [ReadDate!]!
-  totalCount: Int!
-}
-
+"""Read date data type"""
 type ReadDate {
   bookID: ID!
   books: Book!
@@ -198,6 +225,7 @@ type ReadDate {
   readEnd: Date!
 }
 
+"""Input data for add reread book"""
 input ReadDateInput {
   bookID: ID!
   readEnd: Date!
@@ -205,11 +233,13 @@ input ReadDateInput {
 
 union SearchResult = Author | Book
 
+"""Input data for adding series"""
 input SerieInput {
   authorID: ID!
   title: String!
 }
 
+"""Series data type"""
 type Series {
   authorID: ID!
   booksInSeries: [Book!]!
@@ -217,11 +247,13 @@ type Series {
   title: String!
 }
 
+"""Statistic per months in year, or per years in all time"""
 type Statistic {
   count: Int!
   period: String!
 }
 
+"""Tag data type"""
 type Tags {
   id: ID!
   tag: String!

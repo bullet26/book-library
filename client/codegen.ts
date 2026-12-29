@@ -7,6 +7,9 @@ const config: CodegenConfig = {
   generates: {
     './src/__graphql/__generated__/': {
       preset: 'client',
+      presetConfig: {
+        fragmentMasking: false,
+      },
       config: {
         useTypeImports: true,
         scalars: {

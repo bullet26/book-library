@@ -1,4 +1,4 @@
-import { useQuery } from '@apollo/client/react'
+import { skipToken, useQuery } from '@apollo/client/react'
 import { Flex, Image } from 'antd'
 import { useNavigate, useParams } from 'react-router-dom'
 import { TegakiRenderer } from 'tegaki'
@@ -8,7 +8,7 @@ import { ReactHelmetMetadata } from 'components'
 import { Loader, ScrollArrow, Error } from 'UI'
 import { ONE_AUTHOR_BY_ID } from '__graphql'
 import { colorRate } from 'utils'
-import { calcRating } from './utils'
+import { useCalcRating } from './hook/useCalcRating'
 import { BookSection } from './elements'
 import s from './Author.module.scss'
 
@@ -21,10 +21,12 @@ function getRandomImage() {
 export const Author = () => {
   const { id: authorId } = useParams()
 
-  const { loading, error, data } = useQuery(ONE_AUTHOR_BY_ID, {
-    skip: !authorId,
-    variables: { id: authorId },
-  })
+  const { loading, error, data } = useQuery(
+    ONE_AUTHOR_BY_ID,
+    authorId ? { variables: { id: authorId } } : skipToken,
+  )
+
+  const { booksQuant, booksAverageRating } = useCalcRating(data)
 
   const navigate = useNavigate()
 
@@ -36,7 +38,6 @@ export const Author = () => {
   if (error) return <Error message={error?.message} />
   if (!data?.author) return null
 
-  const { booksQuant, booksAverageRating } = calcRating(data)
   const portrait = data.author.portrait || getRandomImage()
   const { name, surname, series = [], booksWithoutSeries } = data.author
 

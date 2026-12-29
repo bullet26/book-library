@@ -1,17 +1,36 @@
 import { graphql } from './__generated__'
 
+export const SEARCH_AUTHOR_FIELDS = graphql(`
+  fragment SearchAuthorFields on Author {
+    id
+    name
+    surname
+  }
+`)
+
+export const SEARCH_BOOK_FIELDS = graphql(`
+  fragment SearchBookFields on Book {
+    id
+    title
+  }
+`)
+
+export const SEARCH_SERIES_FIELDS = graphql(`
+  fragment SearchSeriesFields on Series {
+    id
+    title
+  }
+`)
+
 export const SEARCH_IN_BOOKS_AND_AUTHORS = graphql(`
   query SearchInBooksAndAuthors($searchString: String!) {
     search(searchString: $searchString) {
       __typename
       ... on Book {
-        id
-        title
+        ...SearchBookFields
       }
       ... on Author {
-        id
-        name
-        surname
+        ...SearchAuthorFields
       }
     }
   }
@@ -20,9 +39,7 @@ export const SEARCH_IN_BOOKS_AND_AUTHORS = graphql(`
 export const SEARCH_IN_AUTHORS = graphql(`
   query SearchInAuthors($searchString: String!) {
     authors: searchInAuthors(searchString: $searchString) {
-      id
-      surname
-      name
+      ...SearchAuthorFields
     }
   }
 `)
@@ -30,8 +47,7 @@ export const SEARCH_IN_AUTHORS = graphql(`
 export const SEARCH_IN_SERIES = graphql(`
   query SearchInSeries($searchString: String!) {
     series: searchInSeries(searchString: $searchString) {
-      id
-      title
+      ...SearchSeriesFields
     }
   }
 `)
@@ -39,11 +55,9 @@ export const SEARCH_IN_SERIES = graphql(`
 export const SEARCH_IN_BOOKS = graphql(`
   query SearchInBooks($searchString: String!) {
     books: searchInBooks(searchString: $searchString) {
-      id
-      title
+      ...SearchBookFields
       author {
-        surname
-        name
+        ...SearchAuthorFields
       }
     }
   }
