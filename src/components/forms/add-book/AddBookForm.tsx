@@ -17,6 +17,7 @@ import {
 import { AddBookInitialValues, AddBookValidationSchema, type AddBookFormType } from '../utils'
 import s from '../Form.module.scss'
 import { useState } from 'react'
+import { SearchCardType } from 'components/search/elements/search-list/utils'
 
 interface AddBookFormProps {
   handleClickAuthorBtn: () => void
@@ -70,7 +71,7 @@ export const AddBookForm = (props: AddBookFormProps) => {
             <TextInputControlled name="title" placeholder="Book title" />
 
             <div className={s.formRow}>
-              <SearchDropdownControlled name="authorID" />
+              <SearchDropdownControlled name={SearchCardType.AUTHOR} />
 
               <div className={s.desktopOnlyBtn}>
                 <Button type="default" size="middle" onClick={handleClickAuthorBtn}>
@@ -85,7 +86,7 @@ export const AddBookForm = (props: AddBookFormProps) => {
             </div>
 
             <div className={s.formRow}>
-              <SearchDropdownControlled name="seriesID" />
+              <SearchDropdownControlled name={SearchCardType.SERIES} />
               <NumberInputControlled
                 name="seriesNumber"
                 placeholder="Book series number"

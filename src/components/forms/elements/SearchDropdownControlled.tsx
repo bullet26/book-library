@@ -1,11 +1,11 @@
 import { useController } from 'react-hook-form'
 import { SearchDropdown } from 'components'
 import type { CSSProperties } from 'react'
-import type { SearchDropdownProps } from 'components/search/SearchDropdown'
+import type { SearchCardType } from 'components/search/elements/search-list/utils'
 import s from '../Form.module.scss'
 
 interface SearchDropdownControlledProps {
-  name: SearchDropdownProps['name']
+  name: SearchCardType
   style?: CSSProperties
 }
 

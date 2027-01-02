@@ -8,6 +8,7 @@ import type { AdditionalMediaInput } from '__graphql/__generated__/graphql'
 import { SearchDropdownControlled } from '../elements'
 import { ChooseMediaTypeControlled, UploadMediaControlled } from './elements'
 import s from '../Form.module.scss'
+import { SearchCardType } from 'components/search/elements/search-list/utils'
 
 interface AdditionalMediaFormProps {
   onSubmitRequest: (values: AdditionalMediaInput[]) => void
@@ -44,7 +45,7 @@ export const AdditionalMediaForm = (props: AdditionalMediaFormProps) => {
   return (
     <FormProvider {...methods}>
       <form className={s.form} onSubmit={methods.handleSubmit(onSubmit)}>
-        <SearchDropdownControlled name="bookID" />
+        <SearchDropdownControlled name={SearchCardType.BOOK} />
         <ChooseMediaTypeControlled name="type" />
         <UploadMediaControlled name="url" onLoadingChange={setIsPictureLoading} />
 

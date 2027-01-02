@@ -10,6 +10,7 @@ import {
   type ReReadBookFormType,
 } from '../utils'
 import s from '../Form.module.scss'
+import { SearchCardType } from 'components/search/elements/search-list/utils'
 
 interface ReReadBookFormProps {
   disabled?: boolean
@@ -39,7 +40,7 @@ export const ReReadBookForm = (props: ReReadBookFormProps) => {
   return (
     <FormProvider {...methods}>
       <form className={s.form} onSubmit={methods.handleSubmit(onSubmit)}>
-        <SearchDropdownControlled name="bookID" />
+        <SearchDropdownControlled name={SearchCardType.BOOK} />
         <DatePickerControlled name="readEnd" />
 
         <Button

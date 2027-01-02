@@ -21,7 +21,7 @@ interface SearchProps {
 export const Search = (props: SearchProps) => {
   const { showMobileSearch, handleMobileSearchClick } = props
 
-  const [makeSearch, { error, data }] = useLazyQuery(SEARCH_IN_BOOKS_AND_AUTHORS)
+  const [makeSearch, { error, loading, data }] = useLazyQuery(SEARCH_IN_BOOKS_AND_AUTHORS)
   const navigate = useNavigate()
   const inputRef = useRef<HTMLDivElement>(null)
 
@@ -84,25 +84,30 @@ export const Search = (props: SearchProps) => {
     }
   }, [showSearchList])
 
+  const showSearchLisStatus = showSearchList && (loading || !!data)
+
+  if (error) return <Error message={error?.message} />
+
   return (
     <div className={s.searchWrapper} style={{ ...(showMobileSearch && { width: '100%' }) }}>
       <div ref={inputRef}>
         <SearchInput
           inputValue={inputValue}
+          loading={loading}
           onChange={handleInputChange}
           showMobileSearch={showMobileSearch}
           handleMobileSearchClick={handleMobileSearchClick}
         />
       </div>
-      {showSearchList && data && (
+      {showSearchLisStatus && (
         <SearchList
           data={data?.search || []}
           onClick={handleSearchResultClick}
           handleClickOutside={hideSearchResultList}
+          loading={loading}
           style={{ top: coords.top + 5, left: coords.left, width: coords.width }}
         />
       )}
-      {!!error && <Error message={error?.message} />}
     </div>
   )
 }

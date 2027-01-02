@@ -8,6 +8,7 @@ import { AddSerieInitialValues, AddSerieValidationSchema, type AddSerieFormType 
 import s from '../Form.module.scss'
 import { SearchDropdownControlled, TextInputControlled } from '../elements'
 import { useState } from 'react'
+import { SearchCardType } from 'components/search/elements/search-list/utils'
 
 interface AddSerieFormProps {
   handleHideForm: () => void
@@ -40,7 +41,7 @@ export const AddSerieForm = (props: AddSerieFormProps) => {
       <FormProvider {...methods}>
         <form className={s.seriesForm} onSubmit={methods.handleSubmit(onSubmit)}>
           <TextInputControlled name="title" placeholder="Serie title" />
-          <SearchDropdownControlled name="authorID" />
+          <SearchDropdownControlled name={SearchCardType.AUTHOR} />
 
           <Button
             className={s.submitBtn}

@@ -4,27 +4,37 @@ import { SEARCH_IN_AUTHORS, SEARCH_IN_SERIES, SEARCH_IN_BOOKS } from '__graphql'
 import { useDebounce } from 'hooks'
 import { Error } from 'UI'
 import { SearchInputForm, SearchListForm } from 'components/search/elements'
+import { getListData, SearchCardType } from './elements/search-list/utils'
 import s from './Search.module.scss'
 
 export interface SearchDropdownProps {
   style?: CSSProperties
-  name: 'authorID' | 'seriesID' | 'bookID'
+  name: SearchCardType
   value?: string
   onChange: (v: string) => void
   status?: 'error'
 }
 
 const SEARCH_CONFIG = {
-  authorID: { query: SEARCH_IN_AUTHORS, dataKey: 'authors', placeholder: 'Author' },
-  seriesID: { query: SEARCH_IN_SERIES, dataKey: 'series', placeholder: 'Book series' },
-  bookID: { query: SEARCH_IN_BOOKS, dataKey: 'books', placeholder: 'Book title' },
-} as const
+  [SearchCardType.AUTHOR]: {
+    query: SEARCH_IN_AUTHORS,
+    placeholder: 'Author',
+  },
+  [SearchCardType.SERIES]: {
+    query: SEARCH_IN_SERIES,
+    placeholder: 'Book series',
+  },
+  [SearchCardType.BOOK]: {
+    query: SEARCH_IN_BOOKS,
+    placeholder: 'Book title',
+  },
+}
 
 export const SearchDropdown = (props: SearchDropdownProps) => {
   const { style, name, value, onChange, status } = props
   const config = SEARCH_CONFIG[name]
 
-  const [makeSearch, { error, data }] = useLazyQuery(config.query)
+  const [makeSearch, { error, loading, data }] = useLazyQuery(config.query)
 
   const [inputValue, setInputValue] = useState('')
   const [allowSearch, setAllowSearchStatus] = useState(false)
@@ -66,7 +76,7 @@ export const SearchDropdown = (props: SearchDropdownProps) => {
     setInputValue(value)
   }
 
-  const listData = data ? (data as Record<typeof config.dataKey, any>)[config.dataKey] : null
+  const showSearchLisStatus = showSearchList && (loading || !!data)
 
   if (error) return <Error message={error?.message} />
 
@@ -78,12 +88,17 @@ export const SearchDropdown = (props: SearchDropdownProps) => {
             placeholder={config.placeholder}
             inputValue={inputValue}
             handleChange={handleInputChange}
+            loading={loading}
             style={{ ...(status === 'error' && { border: '1px solid red' }) }}
           />
         </div>
 
-        {!!listData && showSearchList && (
-          <SearchListForm data={listData} onClick={handleSearchResultClick} />
+        {showSearchLisStatus && (
+          <SearchListForm
+            data={getListData(data)}
+            onClick={handleSearchResultClick}
+            loading={loading}
+          />
         )}
       </div>
     </>

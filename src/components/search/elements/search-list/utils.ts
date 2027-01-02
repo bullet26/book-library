@@ -10,13 +10,26 @@ export type SearchResultItem =
 
 export type AuthorSearchResult = Extract<SearchResultItem, { __typename: 'Author' }>
 export type BookSearchResult = Extract<SearchResultItem, { __typename: 'Book' }>
+export type SeriesSearchResult = SearchSeriesFieldsFragment & { __typename: 'Series' }
 
 export type BookWithAuthor = SearchBookFieldsFragment & {
   author?: SearchAuthorFieldsFragment | null
 }
 
+export enum SearchCardType {
+  AUTHOR = 'authors',
+  BOOK = 'books',
+  SERIES = 'series',
+}
+
 export type SearchCardItem =
   SearchAuthorFieldsFragment | SearchSeriesFieldsFragment | BookWithAuthor
+
+type SearchQueryData = {
+  authors?: SearchAuthorFieldsFragment[]
+  series?: SearchSeriesFieldsFragment[]
+  books?: SearchBookFieldsFragment[]
+}
 
 const isAuthorResult = (item: SearchResultItem): item is AuthorSearchResult => {
   return item.__typename === 'Author'
@@ -54,10 +67,22 @@ export const checkTypesFormTitle = (item: SearchCardItem) => {
 
 export const checkTypesRoute = (item: SearchResultItem) => {
   if (isAuthorResult(item)) {
-    return 'authors'
+    return SearchCardType.AUTHOR
   }
   if (isBookResult(item)) {
-    return 'books'
+    return SearchCardType.BOOK
   }
   return ''
+}
+
+export const getListData = <T extends SearchQueryData>(
+  data: T | null | undefined,
+): SearchCardItem[] => {
+  if (!data) return []
+
+  if ('authors' in data && data.authors) return data.authors
+  if ('series' in data && data.series) return data.series
+  if ('books' in data && data.books) return data.books
+
+  return []
 }

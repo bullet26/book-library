@@ -5,13 +5,14 @@ import { MOBILE_WIDTH_THRESHOLD } from 'components/header/Header'
 
 interface SearchInputProps {
   inputValue: string
+  loading?: boolean
   onChange: (value: string) => void
   showMobileSearch: boolean
   handleMobileSearchClick: () => void
 }
 
 export const SearchInput = (props: SearchInputProps) => {
-  const { inputValue, onChange, showMobileSearch, handleMobileSearchClick } = props
+  const { inputValue, onChange, loading, showMobileSearch, handleMobileSearchClick } = props
 
   const { Search: AntSearch } = Input
 
@@ -40,6 +41,7 @@ export const SearchInput = (props: SearchInputProps) => {
             onChange={(e) => onChange(e.target.value)}
             allowClear
             enterButton
+            loading={loading}
             className={s.input}
           />
         )}

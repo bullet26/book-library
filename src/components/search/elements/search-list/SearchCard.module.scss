@@ -1,44 +1,86 @@
 .searchListMask {
   position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 10;
-  width: 100vw;
-  height: 100vh;
+  inset: 0;
+  z-index: 100;
   background-color: rgba(0, 0, 0, 0.45);
 }
 
-.searchListWrapper {
-  background-color: $bgc;
-  position: absolute;
-  z-index: 1000;
-  display: flex;
-  flex-direction: column;
-  border-radius: 6px;
-  max-height: 88vh;
-  overflow: hidden;
-  border: 1px solid #303030;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-}
-
+.searchListWrapper,
 .formCardList {
   background-color: $bgc;
   position: absolute;
-  width: 100%;
+  overflow: hidden;
   z-index: 1000;
   display: flex;
   flex-direction: column;
-  border-radius: 6px;
-  border: 1px solid #303030;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  border-radius: 10px;
+  border: 1px solid #2c2c2e;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+.searchListWrapper {
+  max-height: calc(100vh - 120px);
+  max-height: calc(100dvh - 120px);
+}
+
+.formCardList {
+  top: calc(100% + 6px);
+  left: 0;
+  width: 100%;
+  max-height: 260px;
 }
 
 .card {
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
   font-size: 14px;
-  padding: 15px;
+  padding: 11px 14px;
   color: $white;
+  border-bottom: 1px solid #2c2c2e;
+  transition: background-color 0.15s ease;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
   &:hover {
     background-color: $additional-light;
   }
+}
+
+.emptyCard {
+  cursor: default;
+  color: #8e8e93;
+
+  &:hover {
+    background-color: transparent;
+  }
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.badge {
+  flex-shrink: 0;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #a1a1aa;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.loaderWrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
 }

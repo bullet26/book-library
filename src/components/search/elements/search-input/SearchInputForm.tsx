@@ -5,6 +5,7 @@ import type { CSSProperties } from 'react'
 interface InputProps {
   placeholder: string
   inputValue: string
+  loading?: boolean
   handleChange: (value: string) => void
   style?: CSSProperties
 }
@@ -12,7 +13,7 @@ interface InputProps {
 export const SearchInputForm = (props: InputProps) => {
   const { Search } = AntInput
 
-  const { placeholder, inputValue, handleChange, style } = props
+  const { placeholder, inputValue, handleChange, style, loading } = props
 
   return (
     <span className={s.inputForm}>
@@ -22,6 +23,7 @@ export const SearchInputForm = (props: InputProps) => {
         value={inputValue}
         onSearch={handleChange}
         style={style}
+        loading={loading}
         onChange={(e) => {
           handleChange(e?.target.value)
         }}
